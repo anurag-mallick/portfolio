@@ -1,13 +1,12 @@
 import { Plus } from "lucide-react";
 import type { projects } from "@/lib/data/work";
-import { ProjectArt } from "./ProjectArt";
 
 export function ProjectCard({ p }: { p: (typeof projects)[number] }) {
   return (
     <li id={p.id}>
       <details name="project">
         <summary>
-          <ProjectArt id={p.id} />
+          <span className="kind">{p.kind}</span>
           <span className="lead"><strong>{p.title}</strong>{p.text}</span>
           <span className="nums">{p.results.map(([v, l]) => <span key={l}><b>{v}</b> {l}</span>)}</span>
           <span className="sign"><Plus size={20} aria-hidden /><span className="shut">Read the story</span><span className="opened">Close the story</span></span>

@@ -6,9 +6,11 @@ Live: [GitHub Pages](https://anurag-mallick.github.io/portfolio/) (primary) and 
 
 ## What is on the site
 
-- **One page, four chapters:** payroll and fintech, logistics and commerce, AI and automation, and data and internal tools. Each has its own colour, illustration, results and projects, and the header changes colour to match the chapter being read.
-- **Project stories:** illustrated projects open to show the problem, the approach and the outcome.
+- **One page, four chapters:** payroll and fintech, logistics and commerce, AI and automation, and data and internal tools. Each has its own accent colour, sample product screen, results and projects, and the header follows the chapter being read.
+- **Impact chart:** the opening chart shows how much of each problem was left after the work.
+- **Project stories:** projects open to show the problem, the approach and the outcome.
 - **Process:** how a product moves through discover, decide, ship and measure, with real examples.
+- **Resume (`/resume/`):** a printable page, with Word, plain text and JSON Resume downloads.
 - **Two hands-on demos:** payroll reconciliation and courier selection, using sample data.
 - **Site search:** press `⌘K` or `Ctrl+K` to find roles, projects, skills, articles and demos.
 - **Lab (`/apps/`):** 36 browser-based simulators and games with search and categories.
@@ -45,8 +47,21 @@ Then open http://localhost:3000. The deployment uses Node.js 20.
 | Tools and certifications | `src/lib/data/skills.ts` |
 | Demos listed in the lab | `src/lib/data/apps.tsx` |
 | Demos on the home page | `src/components/home/Reconcile.tsx`, `src/components/home/Dispatch.tsx` |
-| Illustrations | `HeroArt.tsx`, `LoopArt.tsx` and `ProjectArt.tsx` in `src/components/home/` |
+| Opening chart and sample screens | `src/components/home/ImpactChart.tsx`, `src/components/home/Screen.tsx` |
+| Resume summary, skills and dates | `src/lib/data/resume.ts` |
 | Home page design | `src/app/home.css`, `src/components/home/` |
+
+## Resume and search data
+
+The resume page, all resume files and the structured data for search engines are generated from `src/lib/data/` at build time, so they always match the site.
+
+- `/anurag-mallick-resume.docx`: single column, standard headings and real bullets, for applicant tracking systems (ATS)
+- `/anurag-mallick-resume.txt`: plain text, for application forms
+- `/anurag-mallick-resume.json`: [JSON Resume](https://jsonresume.org/) format
+- `/llms.txt`: a plain summary for AI search tools
+- Schema.org `ProfilePage` and `Person` data on every page
+
+GitHub Pages serves this site from a subfolder, so search engines do not find its sitemap by themselves. Submit `https://anurag-mallick.github.io/portfolio/sitemap.xml` in [Google Search Console](https://search.google.com/search-console).
 
 ## Contact form
 

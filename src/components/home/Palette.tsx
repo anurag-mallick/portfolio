@@ -26,7 +26,7 @@ ${site.url}`;
 
 const entries: Entry[] = [
   { label: "Contact", kind: "Go to", href: "/#contact", find: "email message hire" },
-  { label: "Resume", kind: "Open", href: site.resume, find: "cv pdf download" },
+  { label: "Resume", kind: "Go to", href: "/resume", find: "cv pdf word download ats" },
   { label: "LinkedIn", kind: "Open", href: site.linkedin },
   { label: "GitHub", kind: "Open", href: site.github },
   {

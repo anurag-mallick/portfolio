@@ -1,7 +1,7 @@
 import { FileText, Mail } from "lucide-react";
+import Link from "next/link";
 import { areas } from "@/lib/data/areas";
-import { site } from "@/lib/site";
-import { HeroArt } from "./HeroArt";
+import { ImpactChart } from "./ImpactChart";
 import { JumpLink } from "./Nav";
 
 export function Hero() {
@@ -9,17 +9,17 @@ export function Hero() {
     <section className="hero" id="top">
       <div className="stage">
         <div className="intro">
-          <h1>Product manager for complex operations</h1>
+          <h1>Product manager for payroll, logistics and AI</h1>
           <p>
-            I work on payroll, logistics and AI products. I find the real problem, agree what to
-            build, ship it and measure what changed.
+            I turn complex operations into products that work. I find the real problem, agree what
+            to build, ship it and measure what changed. Based in Bangalore and open to senior roles.
           </p>
           <div className="actions">
             <JumpLink className="btn main" id="contact"><Mail size={18} aria-hidden /> Contact me</JumpLink>
-            <a className="btn" href={site.resume} target="_blank" rel="noopener noreferrer"><FileText size={18} aria-hidden /> View resume</a>
+            <Link className="btn" href="/resume"><FileText size={18} aria-hidden /> View resume</Link>
           </div>
         </div>
-        <HeroArt area="all" />
+        <ImpactChart />
       </div>
       <nav className="pick" aria-label="Areas of work">
         <p>What are you hiring for?</p>

@@ -86,7 +86,7 @@ export default function Home() {
             <ul>
               <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
               <li><a href={site.linkedin} {...ext}>LinkedIn</a></li>
-              <li><a href={site.resume} {...ext}>Resume</a></li>
+              <li><Link href="/resume">Resume</Link></li>
             </ul>
           </div>
           <ContactForm />

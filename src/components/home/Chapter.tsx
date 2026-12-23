@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import type { areas } from "@/lib/data/areas";
 import { changes, figures, projects } from "@/lib/data/work";
-import { HeroArt } from "./HeroArt";
 import { ProjectCard } from "./ProjectCard";
+import { Screen } from "./Screen";
 
 /** One area of work: its own colour, picture, figures, before-and-after bars and projects. */
 export function Chapter({ area, children }: { area: (typeof areas)[number]; children?: ReactNode }) {
@@ -18,7 +18,7 @@ export function Chapter({ area, children }: { area: (typeof areas)[number]; chil
               {figures[area.id].map((f) => <div key={f.label}><dt>{f.value}</dt><dd>{f.label}</dd></div>)}
             </dl>
           </div>
-          <HeroArt area={area.id} />
+          <Screen area={area.id} />
         </div>
       </div>
       <div className="detail">
