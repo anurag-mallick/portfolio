@@ -29,7 +29,7 @@ export const metrics = [
     },
     {
         label: "Associates Supported",
-        value: 85000,
+        value: 100000,
         prefix: "",
         suffix: "+",
         description: "On Indian Payroll Systems"

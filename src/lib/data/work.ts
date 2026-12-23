@@ -2,7 +2,7 @@ import type { AreaId } from "./areas";
 
 /** Before and after. Bars are drawn to scale; "baseline" means only the change is known. */
 export const changes: { what: string; where: string; from: string; to: string; a: number; b: number; area: AreaId }[] = [
-  { what: "Order mismatch between systems", where: "Shiprocket Omuni", from: "15%", to: "under 0.5%", a: 100, b: 3.3, area: "logistics" },
+  { what: "Order mismatch between systems", where: "Shiprocket Omuni", from: "20%", to: "under 0.5%", a: 100, b: 2.5, area: "logistics" },
   { what: "US payroll processing time", where: "Avance (Wisestep)", from: "baseline", to: "50% lower", a: 100, b: 50, area: "payroll" },
   { what: "Manual reconciliation effort", where: "Avance (Wisestep)", from: "baseline", to: "60% lower", a: 100, b: 40, area: "ai" },
   { what: "Logistics partners connected", where: "Shiprocket Omuni", from: "4", to: "17+", a: 23.5, b: 100, area: "logistics" },
@@ -105,7 +105,7 @@ export const projects: { title: string; id: string; area: AreaId; problem: strin
     title: "Logistics integration",
     id: "integration",
     area: "logistics",
-    problem: "Order status disagreed between systems 15% of the time, and only 4 logistics partners were connected.",
+    problem: "Order status disagreed between systems 20% of the time, and only 4 logistics partners were connected.",
     did: ["Integrated Shiprocket with the logistics management system end to end", "Rebuilt order synchronisation and inventory flows across systems", "Added same-day and next-day delivery intelligence"],
     outcome: "Mismatches fell below 0.5%, partners grew from 4 to 17+, and delivery time accuracy rose from 77% to over 90%.",
     kind: "Supply chain",

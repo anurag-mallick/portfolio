@@ -62,13 +62,13 @@ export const scenes: Record<string, { ground: string; label: string; body: React
   },
   measure: {
     ground: "#8f9bff",
-    label: "Order mismatch falling from 15 percent to under half a percent",
+    label: "Order mismatch falling from 20 percent to under half a percent",
     body: (
       <>
         <path d="M-700 206H1000V240H-700Z" fill="#6573f0" />
         <rect x="52" y="60" width="74" height="146" rx="8" fill="#2434c9" /><rect x="52" y="60" width="24" height="146" rx="8" fill="#17239a" />
         <rect x="176" y="196" width="74" height="10" rx="4" fill="#ffd23f" />
-        <text x="89" y="48" textAnchor="middle" className="art-n">15%</text><text x="213" y="182" textAnchor="middle" className="art-n">&lt;0.5%</text>
+        <text x="89" y="48" textAnchor="middle" className="art-n">20%</text><text x="213" y="182" textAnchor="middle" className="art-n">&lt;0.5%</text>
         <path d="M140 72C190 76 210 100 213 140" stroke="#fff" strokeWidth="9" fill="none" strokeLinecap="round" /><path d="M196 126L213 146L229 125" stroke="#fff" strokeWidth="9" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       </>
     ),

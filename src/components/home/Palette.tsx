@@ -20,7 +20,7 @@ interface Entry {
 
 const profile = `${site.name}
 ${site.description}
-Results: €275,000+ ARR in 6 months from a new employer of record platform with 500+ clients; order mismatch cut from 15% to under 0.5%; ₹3.5+ Cr saved through contract optimisation.
+Results: €275,000+ ARR in 6 months from a new employer of record platform with 500+ clients; order mismatch cut from 20% to under 0.5%; ₹3.5+ Cr saved through contract optimisation.
 ${site.linkedin}
 ${site.url}`;
 

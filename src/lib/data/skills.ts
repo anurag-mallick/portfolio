@@ -39,7 +39,7 @@ export const coreCompetencies = [
     name: "Requirement Gathering",
     icon: FileText,
     story:
-      "At Shiprocket Omuni I mapped inventory and order status requirements across systems before changing how they synchronise. Order mismatch fell from 15% to under 0.5%.",
+      "At Shiprocket Omuni I mapped inventory and order status requirements across systems before changing how they synchronise. Order mismatch fell from 20% to under 0.5%.",
   },
   {
     name: "Stakeholder Alignment",
@@ -96,7 +96,7 @@ export const technicalSkills = [
     name: "Tableau",
     icon: LayoutGrid,
     story:
-      "Built interactive dashboards that provide real-time visibility into payroll costs for 85,000+ associates, enabling data-driven decision-making at the highest levels.",
+      "Built interactive dashboards that provide real-time visibility into payroll costs for 1,00,000+ associates, enabling data-driven decision-making at the highest levels.",
   },
   {
     name: "PowerBI",

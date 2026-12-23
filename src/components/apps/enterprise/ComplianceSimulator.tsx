@@ -14,7 +14,7 @@ const countryData: Record<string, { risk: string, tax: string, cost: string, not
     'United States': { risk: 'Low', tax: '25-30%', cost: '$5,000', notes: ['At-will employment', 'Federal + State taxes', 'Health insurance mandatory'], status: 'compliant' },
     'United Kingdom': { risk: 'Low', tax: '20-45%', cost: '£4,200', notes: ['Strong worker protections', 'Pension auto-enrollment', 'Notice periods required'], status: 'compliant' },
     'Germany': { risk: 'Medium', tax: '30-45%', cost: '€4,800', notes: ['Works councils common', 'Strict termination rules', 'High social security'], status: 'complex' },
-    'India': { risk: 'Low', tax: '10-30%', cost: '₹85,000', notes: ['PF & Gratuity mandatory', 'State-specific labor laws', '180-day probation'], status: 'compliant' },
+    'India': { risk: 'Low', tax: '10-30%', cost: '₹1,00,000', notes: ['PF & Gratuity mandatory', 'State-specific labor laws', '180-day probation'], status: 'compliant' },
     'Brazil': { risk: 'High', tax: '27.5%', cost: 'R$12,000', notes: ['13th month salary', 'Labor lawsuits common', 'Complex union rules'], status: 'high-risk' },
     'Singapore': { risk: 'Low', tax: '0-22%', cost: 'S$6,500', notes: ['CPF contributions', 'Employment Act applies', 'Business-friendly'], status: 'compliant' },
     'China': { risk: 'High', tax: '3-45%', cost: '¥25,000', notes: ['Housing fund mandatory', 'Written contracts strict', 'Severance payments'], status: 'high-risk' },

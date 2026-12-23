@@ -27,7 +27,7 @@ export const experiences: ExperienceItem[] = [
         logoUrl: "/logos/bluspring-logo-white.svg",
         logoBg: "bg-[#002f5d]", // Official dark blue background
         achievements: [
-            "**Automated 85,000+ associate payrolls** by leading the rollout of a compliant in-house system, ensuring accurate processing across 5 business units.",
+            "**Automated 1,00,000+ associate payrolls** by leading the rollout of a compliant in-house system, ensuring accurate processing across 5 business units.",
             "**Streamlined employee onboarding** by integrating Salesforce CRM with internal systems, automating user management and ensuring cross-functional data integrity.",
             "**Standardized nationwide payroll workflows** in collaboration with HR/Finance/IT, creating a scalable foundation for earnings, deductions, and statutory approvals.",
             "**Launched real-time analytics dashboards** for payroll and finance, enabling data-driven visibility into costs, variances, and operational metrics."
@@ -71,7 +71,7 @@ export const experiences: ExperienceItem[] = [
         achievements: [
             "**Increased logistics partners by 325%** (4 to 17+) and reduced serviceability issues by 95% via end-to-end integration of Shiprocket & LMS.",
             "**Boosted delivery TAT accuracy to >90%** from 77% by developing same-day and next-day delivery intelligence features.",
-            "**Achieved <0.5% order mismatch rate** (down from 15%) by revamping cross-system synchronization and inventory flows.",
+            "**Achieved <0.5% order mismatch rate** (down from 20%) by revamping cross-system synchronization and inventory flows.",
             "**Reduced bad returns by 30%** via an innovative unboxing video capture feature, enabling claims processing within 24 hours.",
             "**Increased sales volume by 10%** for electronics and 5% for fashion brands by re-engineering post-checkout sourcing logic.",
             "**Cut Google Maps API costs by 83%** through optimized hyperlocal delivery and address normalization capabilities."
