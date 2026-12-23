@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { Palette } from "./Palette";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
-  ["Career", "/#career"],
   ["Results", "/#results"],
+  ["Career", "/#career"],
   ["Work", "/#work"],
   ["Skills", "/#skills"],
   ["Lab", "/apps"],
@@ -24,6 +25,7 @@ export function Header() {
       <nav aria-label="Main">
         {links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
       </nav>
+      <Palette />
       <ThemeToggle />
     </header>
   );

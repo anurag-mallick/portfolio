@@ -25,7 +25,7 @@ export interface Station {
   short: string;
   line: Line;
   /** Label position on the wide map and on the tall map. */
-  wide: { x: number; y: number; label: "above" | "below" | "right" };
+  wide: { x: number; y: number; label: "above" | "below" | "left" };
   tall: { x: number; y: number };
   interchange?: boolean;
 }
@@ -37,7 +37,7 @@ export const stations: Station[] = [
   { id: "mba", name: "IIM Lucknow", short: "2019–21", line: "works", wide: { x: 770, y: 266, label: "below" }, tall: { x: 130, y: 270 }, interchange: true },
   { id: "3m", name: "3M India", short: "2020", line: "product", wide: { x: 930, y: 266, label: "below" }, tall: { x: 130, y: 360 } },
   { id: "shiprocket", name: "Shiprocket", short: "2021–23", line: "product", wide: { x: 1130, y: 96, label: "above" }, tall: { x: 130, y: 450 } },
-  { id: "avance", name: "Avance (Wisestep)", short: "2023–25", line: "payroll", wide: { x: 1230, y: 266, label: "right" }, tall: { x: 60, y: 580 }, interchange: true },
+  { id: "avance", name: "Avance (Wisestep)", short: "2023–25", line: "payroll", wide: { x: 1230, y: 266, label: "left" }, tall: { x: 60, y: 580 }, interchange: true },
   { id: "bluspring", name: "Bluspring", short: "2025–now", line: "payroll", wide: { x: 1010, y: 480, label: "above" }, tall: { x: 60, y: 670 } },
 ];
 

@@ -19,14 +19,16 @@ function isLit(s: Station, topic: TopicId | null) {
   return stop.item.achievements.some((a) => matches(a, topic));
 }
 
-function Stop({ s, x, y, label, lit }: { s: Station; x: number; y: number; label: "above" | "below" | "right"; lit: boolean }) {
+function Stop({ s, x, y, label, lit }: { s: Station; x: number; y: number; label: "above" | "below" | "left" | "right"; lit: boolean }) {
   const pos =
     label === "right"
       ? { x: x + 32, y: y - 2, anchor: "start" as const }
-      : { x, y: label === "below" ? y + 50 : y - 52, anchor: "middle" as const };
+      : label === "left"
+        ? { x: x - 32, y: y - 2, anchor: "end" as const }
+        : { x, y: label === "below" ? y + 50 : y - 52, anchor: "middle" as const };
   return (
     <a href={`#${s.id}`} className={lit ? "stop" : "stop dim"} aria-label={`${s.name}, ${s.short}. Go to details`}>
-      <rect className="hit" x={label === "right" ? x - 26 : x - 80} y={y - 40} width={label === "right" ? 260 : 160} height={80} />
+      <rect className="hit" x={label === "right" ? x - 26 : label === "left" ? x - 234 : x - 80} y={y - 40} width={label === "right" || label === "left" ? 260 : 160} height={80} />
       <circle className="mark" cx={x} cy={y} r={s.interchange ? 20 : 15} />
       {s.interchange && <circle className="core" cx={x} cy={y} r={8} />}
       <text x={pos.x} y={pos.y} textAnchor={pos.anchor}>

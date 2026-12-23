@@ -29,7 +29,7 @@ const entries: AppDetail[] = [
     },
     {
         title: "EOR Strategy Decision Engine",
-        description: "AI-driven expansion modeling. Identify optimal legal structures and visualize complex money flows with custom Sankey diagrams.",
+        description: "Set countries, headcount and salary to see a suggested structure and where the money goes.",
         icon: <Rocket className="w-12 h-12" />,
         tech: "Sankey Flow, Logic Engine",
         link: "/apps/eor-decision",
@@ -38,7 +38,7 @@ const entries: AppDetail[] = [
     },
     {
         title: "LLM Payroll Document Intel",
-        description: "Multi-doc AI audit engine. Automated extraction and 99.8% accurate reconciliation across payslips, contracts, and bank statements.",
+        description: "A simulation of extracting and reconciling data from payslips, contracts and bank statements.",
         icon: <Brain className="w-12 h-12" />,
         tech: "LLM Simulator, OCR Logic",
         link: "/apps/payroll-ai",
@@ -84,7 +84,7 @@ const entries: AppDetail[] = [
     },
     {
         title: "Invoice Anomaly Detector",
-        description: "ML-powered invoice validation detecting duplicate payments, pricing anomalies, and vendor fraud patterns.",
+        description: "Review sample invoices flagged for duplicate payments, unusual prices and vendor risk.",
         icon: <FileSearch className="w-12 h-12" />,
         tech: "ML, Pattern Recognition",
         link: "/apps/invoice-anomaly",
@@ -130,7 +130,7 @@ const entries: AppDetail[] = [
     },
     {
         title: "Returns Prediction Model",
-        description: "ML model predicting return probability based on product category, price, and customer history with confidence scores.",
+        description: "Example return risk for four product categories, shown with price and past returns.",
         icon: <TrendingDown className="w-12 h-12" />,
         tech: "ML, Prediction",
         link: "/apps/returns-prediction",

@@ -2,18 +2,12 @@ import {
   Package,
   Briefcase,
   Repeat,
-  Users,
   FileText,
   Search,
   BarChart3,
   TrendingUp,
   Handshake,
-  Crown,
-  PieChart,
   Lightbulb,
-  Map,
-  Cloud,
-  Layers,
   Link as LinkIcon,
   Database,
   PenTool,
@@ -23,9 +17,6 @@ import {
   Activity,
   MousePointer2,
   Trello,
-  ShieldCheck,
-  Award,
-  GraduationCap,
   Gauge,
   Presentation,
   type LucideIcon,
@@ -36,97 +27,49 @@ export const coreCompetencies = [
     name: "Product Ownership",
     icon: Package,
     story:
-      "When I first joined the team handling the Employer of Record (EOR) initiative at Wisestep, we were stepping into a lot of uncertainty in the US and EU markets. It wasn't just about building a tool; it was about understanding why global hiring was so painful for our clients. By focusing on those early pain points and iterating closely with our first few users, we managed to build a platform that eventually saw quite a lot of traction—scaling to over 500 clients—but it really started with just trying to solve one compliance headache at a time.",
-  },
-  {
-    name: "Program Management",
-    icon: Briefcase,
-    story:
-      "At Maharashtra Metro Rail, I found myself in the middle of a very complex puzzle. We had over 50 experts and dozens of pre-bid meetings for contracts worth ₹4,000 Cr. The challenge wasn't just the math; it was making sure everyone from engineering to legal was looking at the same map. By standardizing our reporting and really listening to the queries that kept coming up, we were able to cut down confusion significantly, which naturally made the whole evaluation process much smoother for everyone involved.",
-  },
-  {
-    name: "Agile",
-    icon: Repeat,
-    story:
-      "I’ve learned that a roadmap is only as good as the team’s ability to adapt. While building payroll platforms at Wisestep, things moved incredibly fast. We used Agile not just as a process, but as a way to stay sane—coordinating daily between Design and Engineering to make sure we weren't building features that nobody needed. It was rewarding to see that collaborative effort result in a platform that users genuinely trusted for their accurate (99.5%+) monthly payouts.",
-  },
-  {
-    name: "User Experience (UX)",
-    icon: Users,
-    story:
-      "During my time at 3M, I realized that data only tells half the story. To really understand what our healthcare customers needed, I had to look past the spreadsheets. By applying a design-thinking approach, we uncovered small feature gaps that, once addressed, we forecasted could significantly help the team’s sales. Later at Wisestep, I sat through over 50 interviews just to hear what users were struggling with; seeing their satisfaction scores climb afterward was a great validation of just listening better.",
-  },
-  {
-    name: "Requirement Gathering",
-    icon: FileText,
-    story:
-      "I bridge the gap between user needs and technical specs. At Shiprocket, I developed a custom logistics flow for Bestseller by mapping complex inventory requirements, which reduced status mismatches between systems from 15% to <0.5%.",
+      "I built a no-code employer of record and global payroll platform at Avance (Wisestep) for the US and EU. I started from the problems raised in 50+ user interviews. It reached €275,000+ ARR in 6 months across 500+ clients.",
   },
   {
     name: "User Research",
     icon: Search,
     story:
-      "I conducted 50+ user interviews at Wisestep, identifying pain points that boosted user satisfaction scores by 25%. It taught me that the best features aren't always the most complex ones, but the ones that solve the most persistent friction.",
+      "I ran 50+ user interviews at Avance (Wisestep) and used A/B tests on the core flows. User satisfaction scores rose by 25%.",
   },
   {
-    name: "Data Analytics",
-    icon: BarChart3,
+    name: "Requirement Gathering",
+    icon: FileText,
     story:
-      "At Bluspring, we realized that with 85,000 associates, it was becoming very difficult for leadership to get a clear picture of payroll health in real-time. I worked closely with the IT and Finance teams to bridge that gap. We built out dashboards that didn't just show numbers, but told a story of where our variances were.",
-  },
-  {
-    name: "Process Improvement",
-    icon: TrendingUp,
-    story:
-      "I’ve always been curious about how we can take the 'boring' out of the workday. At Wisestep, our Ops and Finance teams were spending 15+ hours a week on manual reconciliation. I explored how we could use AI agents and n8n to automate the repetitive bits. It was a learning curve for all of us, but seeing the team reclaim 70% of their time was the real win.",
+      "At Shiprocket Omuni I mapped inventory and order status requirements across systems before changing how they synchronise. Order mismatch fell from 15% to under 0.5%.",
   },
   {
     name: "Stakeholder Alignment",
     icon: Handshake,
     story:
-      "I've found that alignment is really about finding a common language. At Bluspring, I spent a lot of time bridging the gap between HR’s compliance needs and IT’s system constraints. It wasn't always easy, but by creating a shared roadmap, we were able to ensure that 85,000 people were paid accurately and on time, which was a huge collective relief.",
+      "At Bluspring I work with HR, Finance and IT on one standard for payroll workflows, covering earnings, deductions and statutory approvals.",
   },
   {
-    name: "Leadership",
-    icon: Crown,
+    name: "Data Analytics",
+    icon: BarChart3,
     story:
-      "For me, leadership was best defined during my time at Maharashtra Metro Rail. Managing contracts worth ₹4,000 Cr meant leading 20+ pre-bid meetings where every decision had a massive ripple effect. I learned that leading isn't about having all the answers, but about ensuring every expert in the room is heard so we can make the most informed choice for the project.",
+      "At Bluspring I launched real-time payroll and finance dashboards that show costs, variances and operational metrics. At 3M India I created a nationwide dashboard for leads and spare parts inventory.",
   },
   {
-    name: "Data Visualization",
-    icon: PieChart,
+    name: "Process Improvement",
+    icon: TrendingUp,
     story:
-      "I use data visualization not just to show results, but to drive decision-making. My dashboards at 3M and Bluspring were designed to highlight immediate action items, turning complex datasets into simple, actionable visual narratives.",
-  },
-  {
-    name: "Design Thinking",
-    icon: Lightbulb,
-    story:
-      "My first deep dive into design thinking was at 3M, where we didn't just look at product specs but really analyzed consumer behavior. By mapping out the actual journeys of healthcare workers, we identified feature gaps that we realized could solve real-world problems while also opening up new revenue streams.",
-  },
-  {
-    name: "Product Roadmapping",
-    icon: Map,
-    story:
-      "Roadmapping is a balancing act. At Wisestep, I owned the delivery of global payroll platforms by constantly balancing market opportunities with technical feasibility, ensuring we stayed competitive while remaining grounded in our technical capabilities.",
-  },
-  {
-    name: "SaaS Solutions",
-    icon: Cloud,
-    story:
-      "Deep experience in building and scaling SaaS platforms, specifically in the EOR and Fintech space, reaching €275,000+ ARR in 6 months by focusing on creating value through software.",
-  },
-  {
-    name: "Cloud Integration",
-    icon: Layers,
-    story:
-      "I’ve spent a lot of time thinking about how cloud infrastructure can make financial systems more resilient. When scaling our EOR platform at Wisestep, we had to ensure our integrations were robust enough to handle global compliance while remaining flexible enough for future growth.",
+      "Operations and Finance at Avance (Wisestep) spent 15+ hours a week matching records by hand. Machine learning reconciliation reduced manual effort by 60% at 99.8% accuracy.",
   },
   {
     name: "API Integration",
     icon: LinkIcon,
     story:
-      "Led US payroll integration with Paychex and expanded Shiprocket’s logistics partners from 4 to 17+ through strategic API integrations, always focusing on seamless data flow.",
+      "I led the Paychex integration that cut US payroll processing time by 50%. At Shiprocket Omuni I took connected logistics partners from 4 to 17+.",
+  },
+  {
+    name: "Program Management",
+    icon: Briefcase,
+    story:
+      "At Maharashtra Metro I ran 20+ pre-bid meetings with 50+ experts and drafted 40+ tender documents worth ₹4,000+ Cr. Bid evaluation time fell from 60 to 30 days.",
   },
 ];
 

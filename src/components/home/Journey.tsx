@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FileText, Mail } from "lucide-react";
 import { lines, matches, stops, topics, type Line, type TopicId } from "@/lib/data/journey";
+import { withTransition } from "@/lib/transition";
 import { site } from "@/lib/site";
 import { RouteMap } from "./RouteMap";
 
@@ -24,14 +25,16 @@ function Topics({ topic, onPick }: { topic: TopicId | null; onPick: (t: TopicId 
   );
 }
 
-export function Journey() {
+export function Journey({ children }: { children: React.ReactNode }) {
   const [topic, setTopic] = useState<TopicId | null>(null);
   const [open, setOpen] = useState<Record<string, boolean>>({});
 
-  const shown = stops
-    .map((s) => ({ ...s, hits: s.item.achievements.filter((a) => matches(a, topic)) }))
-    .filter((s) => !topic || s.hits.length > 0);
+  const shown = stops.map((s) => {
+    const hits = s.item.achievements.filter((a) => matches(a, topic));
+    return { ...s, hits, quiet: !!topic && hits.length === 0 };
+  });
   const count = shown.reduce((n, s) => n + s.hits.length, 0);
+  const lit = shown.filter((s) => !s.quiet).length;
   const label = topics.find((t) => t.id === topic)?.label.replace(/^(Payroll|Logistics|Procurement|Data)/, (w) => w.toLowerCase());
 
   return (
@@ -55,26 +58,30 @@ export function Journey() {
         </ul>
       </section>
 
+      {children}
+
       <section className="band career" id="career">
         <div className="head">
           <h2>Career, stop by stop</h2>
-          <Topics topic={topic} onPick={setTopic} />
+          <Topics topic={topic} onPick={(t) => withTransition(() => setTopic(t))} />
           <p className="count" role="status">
-            {topic ? `${count} results in ${label}, across ${shown.length} ${shown.length === 1 ? "stop" : "stops"}` : "Pick a topic to see only the work that relates to it."}
+            {topic ? `${count} results in ${label}, across ${lit} ${lit === 1 ? "stop" : "stops"}` : "Pick a topic to see only the work that relates to it."}
           </p>
         </div>
+        <div className="ride">
+        <div className="track" aria-hidden="true"><div className="car"><i /><i /><i /></div></div>
         <ol className="stops">
           {shown.map((s) => {
             const all = !!topic || !!open[s.id];
             const list = all ? s.hits : s.hits.slice(0, 3);
             const more = s.hits.length - 3;
             return (
-              <li key={s.id} id={s.id} className={s.line}>
+              <li key={s.id} id={s.id} className={s.quiet ? `${s.line} quiet` : s.line} style={{ viewTransitionName: `stop-${s.id}` }}>
                 <div className="when">{s.item.period}</div>
                 <div className="what">
                   <h3>{s.item.role}</h3>
                   <p className="org">{s.item.company} <span>{s.item.location}</span></p>
-                  <p>{s.item.description}</p>
+                  {!s.quiet && <p>{s.item.description}</p>}
                   {list.length > 0 && (
                     <ul>{list.map((a) => <li key={a}><Rich text={a} /></li>)}</ul>
                   )}
@@ -88,6 +95,7 @@ export function Journey() {
             );
           })}
         </ol>
+        </div>
       </section>
     </>
   );
