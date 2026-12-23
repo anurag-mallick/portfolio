@@ -321,6 +321,7 @@ export function Hero() {
     const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
     const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.95]);
     const y = useTransform(scrollYProgress, [0, 0.5], [0, 80]);
+    const coreScale = useTransform(scrollYProgress, [0, 0.5], [1, 1.2]);
 
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
@@ -348,7 +349,7 @@ export function Hero() {
                 <motion.div
                     style={{
                         opacity,
-                        scale: useTransform(scrollYProgress, [0, 0.5], [1, 1.2]),
+                        scale: coreScale,
                     }}
                     className="absolute inset-0 z-0 flex items-center justify-center opacity-30 pointer-events-none"
                 >

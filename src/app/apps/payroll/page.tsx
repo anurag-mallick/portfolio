@@ -9,7 +9,7 @@ export default function PayrollPage() {
     return (
         <div className="min-h-screen bg-black text-white p-8 relative overflow-hidden">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-900/20 via-black to-black opacity-40 pointer-events-none" />
-            <Link href="/#apps">
+            <Link href="/apps">
                 <Button variant="ghost" className="mb-8 relative z-10">
                     <ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard
                 </Button>

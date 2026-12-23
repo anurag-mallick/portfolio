@@ -16,7 +16,7 @@ export interface AppDetail {
     category: string;
 }
 
-export const allApps: AppDetail[] = [
+const entries: AppDetail[] = [
     // Enterprise Solutions
     {
         title: "Global Payroll What-If Studio",
@@ -300,5 +300,82 @@ export const allApps: AppDetail[] = [
         link: "/apps/minesweeper",
         color: "#9900ff",
         category: "Games"
-    }
+    },
+    {
+        title: "FX Hedging Simulator",
+        description: "Model currency risk for payroll exposures. Monte Carlo simulations with 95% VaR calculation and hedging cost analysis.",
+        icon: <TrendingUp className="w-12 h-12" />,
+        tech: "Monte Carlo",
+        link: "/apps/fx-hedging",
+        color: "#10b981",
+        category: "Fintech"
+    },
+    {
+        title: "Fraud Detection Simulator",
+        description: "Transaction monitoring and anomaly scoring on a simulated payment stream.",
+        icon: <Shield className="w-12 h-12" />,
+        tech: "Streaming Simulator",
+        link: "/apps/fraud-detection",
+        color: "#10b981",
+        category: "Fintech"
+    },
+    {
+        title: "AI Tender Evaluation Matrix",
+        description: "Compare bids against weighted criteria and see how the scoring changes the ranking.",
+        icon: <FileSearch className="w-12 h-12" />,
+        tech: "Scoring Model",
+        link: "/apps/tender",
+        color: "#10b981",
+        category: "Enterprise"
+    },
+    {
+        title: "Supply Chain Digital Twin",
+        description: "Resilience modelling for a logistics network. Simulate shocks and see how routes respond.",
+        icon: <Network className="w-12 h-12" />,
+        tech: "Network Simulation",
+        link: "/apps/supply-chain-twin",
+        color: "#10b981",
+        category: "Logistics"
+    },
+    {
+        title: "Rate Limiter Visualizer",
+        description: "Compare token bucket, leaky bucket and fixed window throttling with animated request queues.",
+        icon: <Gauge className="w-12 h-12" />,
+        tech: "System Design",
+        link: "/apps/rate-limiter",
+        color: "#10b981",
+        category: "Algorithms"
+    },
+    {
+        title: "Database Query Planner",
+        description: "See the execution plan, cost and row count behind common SQL queries.",
+        icon: <Code className="w-12 h-12" />,
+        tech: "SQL",
+        link: "/apps/db-query-planner",
+        color: "#10b981",
+        category: "Algorithms"
+    },
+    {
+        title: "Feature Flag Impact Calculator",
+        description: "Adjust a gradual rollout and see how many users it reaches.",
+        icon: <Flag className="w-12 h-12" />,
+        tech: "Rollout Model",
+        link: "/apps/feature-flag",
+        color: "#10b981",
+        category: "Algorithms"
+    },
+    {
+        title: "Sorting Algorithm Visualizer",
+        description: "Watch sorting algorithms work through the same data step by step.",
+        icon: <Zap className="w-12 h-12" />,
+        tech: "Algorithms",
+        link: "/apps/sorting",
+        color: "#10b981",
+        category: "Algorithms"
+    },
 ];
+
+/** Pages that still say "coming soon". Remove a link here once its demo works. */
+const unfinished = ["/apps/git-branching", "/apps/circuit-breaker", "/apps/delivery-heatmap"];
+
+export const allApps = entries.filter((app) => !unfinished.includes(app.link));

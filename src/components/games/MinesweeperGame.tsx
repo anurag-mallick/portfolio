@@ -167,7 +167,7 @@ export default function MinesweeperGame() {
 
     return (
         <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-4">
-            <Link href="/" className="absolute top-8 left-8 flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors z-50">
+            <Link href="/apps" className="absolute top-8 left-8 flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors z-50">
                 <ArrowLeft size={20} />
                 Back to Portfolio
             </Link>

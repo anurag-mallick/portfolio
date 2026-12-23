@@ -197,7 +197,7 @@ export function ProcurementMC() {
                         </div>
                         <div className="p-4 bg-white/5 border border-white/5 rounded-xl">
                             <div className="text-[10px] text-muted-foreground uppercase mb-1">Risk of Litigation</div>
-                            <p className="text-xs text-white/70">Probability of "Neo-Builders" protest: <span className="text-red-500">12.4%</span></p>
+                            <p className="text-xs text-white/70">Probability of &quot;Neo-Builders&quot; protest: <span className="text-red-500">12.4%</span></p>
                         </div>
                     </div>
                 </Card>

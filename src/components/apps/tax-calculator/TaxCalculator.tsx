@@ -157,7 +157,7 @@ export function TaxCalculator() {
                         </div>
                     ) : (
                         <div className="h-64 flex items-center justify-center text-muted-foreground">
-                            Select "Employee" to view tax distribution
+                            Select &quot;Employee&quot; to view tax distribution
                         </div>
                     )}
                 </Card>

@@ -13,7 +13,7 @@ export default function FeatureFlagPage() {
     return (
         <div className="min-h-screen bg-black text-white p-4 md:p-8">
             <div className="max-w-7xl mx-auto">
-                <Link href="/#infrastructure">
+                <Link href="/apps">
                     <Button variant="ghost" className="mb-8">
                         <ArrowLeft className="mr-2 h-4 w-4" /> Back
                     </Button>

@@ -1,15 +1,9 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
+import { allApps } from "@/lib/data/apps";
+import { site } from "@/lib/site";
 
-export const dynamic = 'force-static';
- 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: 'https://anuragmallick.com',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    // Add other routes here if they exist, e.g. /apps
-  ]
+  return ["/", "/apps/", ...allApps.map((a) => `${a.link}/`)].map((path) => ({ url: `${site.url}${path}` }));
 }

@@ -110,7 +110,7 @@ export function InvoiceReconciler() {
                                 </div>
                                 <div className="text-sm mb-8">
                                     Billed To:<br />
-                                    <strong>Anurag's Enterprise</strong>
+                                    <strong>Anurag&apos;s Enterprise</strong>
                                 </div>
                                 <div className="space-y-2 mb-8">
                                     <div className="flex justify-between text-sm border-b border-gray-200 pb-1">

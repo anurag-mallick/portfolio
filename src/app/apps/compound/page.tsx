@@ -12,7 +12,7 @@ export default function CompoundPage() {
 
             <div className="relative z-10 max-w-7xl mx-auto">
                 <div className="flex flex-col md:flex-row items-center justify-between mb-8 gap-4">
-                    <Link href="/#apps">
+                    <Link href="/apps">
                         <Button variant="ghost" className="text-muted-foreground hover:text-white">
                             <ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard
                         </Button>

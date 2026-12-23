@@ -11,7 +11,7 @@ export default function PathfindingPage() {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-pink-900/20 via-black to-black opacity-40 pointer-events-none" />
             <div className="relative z-10 max-w-7xl mx-auto w-full">
                 <div className="flex flex-col md:flex-row items-center justify-between mb-8 gap-4">
-                    <Link href="/#apps">
+                    <Link href="/apps">
                         <Button variant="ghost" className="text-muted-foreground hover:text-white">
                             <ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard
                         </Button>

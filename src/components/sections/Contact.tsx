@@ -73,9 +73,9 @@ function SentimentAnalyzer({ message }: { message: string }) {
     const urgent = ["urgent", "soon", "asap", "immediate", "deadline"];
 
     const words = message.toLowerCase().split(/\s+/);
-    let pCount = words.filter(w => positive.includes(w)).length;
-    let profCount = words.filter(w => professional.includes(w)).length;
-    let uCount = words.filter(w => urgent.includes(w)).length;
+    const pCount = words.filter(w => positive.includes(w)).length;
+    const profCount = words.filter(w => professional.includes(w)).length;
+    const uCount = words.filter(w => urgent.includes(w)).length;
 
     if (uCount > 0) {
       setSentiment({ label: "Urgent Inquiry", color: "text-amber-500", score: 0.8 });

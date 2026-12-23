@@ -1,51 +1,9 @@
 @import "tailwindcss";
+@import "./home.css" layer(components);
 
-:root {
-  /* --- TERMINAL THEME (Classic Tech) --- */
-  --background: #020202;
-  --foreground: #00ff41;
-  --primary: #00ff41;
-  --primary-foreground: #020202;
-  --primary-rgb: 0, 255, 65;
-  --secondary: #008f11;
-  --accent: #22c55e;
-  --muted: #003b00;
-  --muted-foreground: #00bf11;
-  --border: #005000;
-  --card: #050505;
-  --glow-intensity: 0.4;
-  --nav-blur: 12px;
-  --font-main: var(--font-fira-code), monospace;
-  --container-max-width: 1000px;
-  --section-spacing: 4rem;
-  --card-radius: 4px;
-  --glass-opacity: 0.02;
-}
-
-/* --- FUTURISTIC AI (High Contrast / Neon) --- */
-[data-theme="futuristic"] {
-  --background: #0a0f1e;
-  --foreground: #ffffff;
-  --primary: #00d4ff;
-  --primary-foreground: #0a0f1e;
-  --primary-rgb: 0, 212, 255;
-  --secondary: #0066ff;
-  --accent: #00d4ff;
-  --muted: #152033;
-  --muted-foreground: #64748b;
-  --border: #1e293b;
-  --card: #0f172a;
-  --glow-intensity: 0.8;
-  --nav-blur: 16px;
-  --font-main: var(--font-syne), sans-serif;
-  --container-max-width: 1000px;
-  --section-spacing: 4rem;
-  --card-radius: 16px;
-  --glass-opacity: 0.05;
-}
-
-/* --- MIDNIGHT NEBULA (Vibrant & Deep) --- */
-[data-theme="midnight"] {
+/* The demos under /apps keep one dark palette, whatever the site theme is.
+   The index page itself follows the site theme. */
+.lab:not(:has(> .site)) {
     --background: #020617; /* Darker slate */
     --foreground: #f8fafc; /* Slate 50 */
     --primary: #10b981; /* Emerald 500 - terminal green */
@@ -54,16 +12,20 @@
     --secondary: #059669; /* Emerald 600 */
     --accent: #10b981; /* Emerald 500 */
     --muted: #1e293b; /* Slate 800 */
-    --muted-foreground: #64748b; /* Slate 400 */
+    --muted-foreground: #94a3b8; /* Slate 400 */
     --border: #334155;
     --card: rgba(30, 41, 59, 0.7);
     --glow-intensity: 0.6;
     --nav-blur: 20px;
-    --font-main: var(--font-syne), sans-serif;
+    --font-main: var(--font-barlow), sans-serif;
     --container-max-width: 1200px;
     --section-spacing: 5rem;
     --card-radius: 16px;
     --glass-opacity: 0.08;
+    color-scheme: dark;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--foreground);
 }
 
 @theme inline {
@@ -113,34 +75,16 @@
   }
 }
 
-.font-syne {
-  font-family: var(--font-syne);
-}
-
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-main), sans-serif;
-  overflow-x: hidden;
-  -webkit-tap-highlight-color: transparent;
-  /* Safe area insets for notched phones */
-  padding-left: env(safe-area-inset-left, 0);
-  padding-right: env(safe-area-inset-right, 0);
-  transition:
-    background-color 0.5s ease,
-    color 0.5s ease,
-    border-color 0.5s ease,
-    border-radius 0.5s ease;
-
-  ::selection {
-    background-color: var(--primary);
-    color: var(--foreground);
-  }
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-barlow), "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
 }
 
 /* Reduced Motion: disable all animations and transitions */
@@ -153,14 +97,6 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* Body scroll lock (for mobile menu) */
-body.scroll-locked {
-  overflow: hidden;
-  position: fixed;
-  width: 100%;
-  top: 0;
 }
 
 /* Theme-Aware Helper Classes */
@@ -198,35 +134,4 @@ body.scroll-locked {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(var(--nav-blur));
   border: 1px solid var(--border);
-}
-
-/* Scrollbar — desktop only */
-@media (min-width: 768px) {
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: var(--background);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--muted);
-    border-radius: 4px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--primary);
-  }
-}
-
-/* Hide scrollbar on mobile */
-@media (max-width: 767px) {
-  ::-webkit-scrollbar {
-    display: none;
-  }
-  body {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
 }

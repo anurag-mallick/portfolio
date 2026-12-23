@@ -1,3 +1,5 @@
+/* Not used by any page. Leaflet is loaded with require() so it only runs in the browser. */
+/* eslint-disable @typescript-eslint/no-require-imports, react-hooks/rules-of-hooks */
 "use client";
 
 import React, { useState } from 'react';
@@ -179,7 +181,7 @@ export function CostOptimizer() {
                         <span className="text-xs font-bold text-[#00ff99] uppercase tracking-wider">Business Impact</span>
                     </div>
                     <p className="text-sm text-white/80 leading-relaxed">
-                        Algorithm deployed for <span className="text-white font-semibold">Shiprocket's hyperlocal fleet</span>.
+                        Algorithm deployed for <span className="text-white font-semibold">Shiprocket&apos;s hyperlocal fleet</span>.
                         Optimized batching generated <span className="text-[#00ff99]">₹5 Lakh/month</span> in fuel savings across 12 cities.
                     </p>
                 </div>

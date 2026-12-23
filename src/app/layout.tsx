@@ -1,168 +1,59 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import {
-  Syne,
-  DM_Sans,
-} from "next/font/google";
+import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
+import { site } from "@/lib/site";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeContext";
-import { AIAssistant } from "@/components/ui/AIAssistant";
 
-// --- Font Configurations ---
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
+const barlow = Barlow({ weight: ["400", "500", "600", "700"], subsets: ["latin", "latin-ext"], variable: "--font-barlow" });
+const semi = Barlow_Semi_Condensed({ weight: ["500", "700"], subsets: ["latin", "latin-ext"], variable: "--font-barlow-semi" });
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-});
+const image = { url: `${site.url}/og-image.png`, width: 1200, height: 630, alt: "Career of Anurag Mallick drawn as a metro map" };
 
 export const metadata: Metadata = {
-  title: "Anurag Mallick | AI Product Architect",
-  description:
-    "I architect scalable global systems and harmonize AI with complex financial workflows to drive enterprise-grade transformation.",
-  keywords: [
-    "AI Product Architect",
-    "Financial Systems",
-    "Enterprise Transformation",
-    "SaaS",
-    "Product Management",
-    "Anurag Mallick",
-  ],
-  authors: [{ name: "Anurag Mallick" }],
-  creator: "Anurag Mallick",
-  publisher: "Anurag Mallick",
-  metadataBase: new URL("https://anuragmallick.com"), // Base URL for metadata
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "Anurag Mallick | AI Product Architect",
-    description: "Architecting scalable global systems and harmonizing AI with complex financial workflows.",
-    url: "https://anurag-mallick.pages.dev",
-    siteName: "Anurag Mallick Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Anurag Mallick Portfolio Preview",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Anurag Mallick | AI Product Architect",
-    description:
-      "Architecting scalable global systems and harmonizing AI with complex financial workflows.",
-    images: ["/og-image.png"],
-    creator: "@anuragmallick",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
-  },
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  alternates: { canonical: `${site.url}/` },
+  openGraph: { title: site.title, description: site.description, url: `${site.url}/`, siteName: site.name, images: [image], locale: "en_IN", type: "website" },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description, images: [image.url] },
 };
 
-const jsonLd = {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#12161c" },
+  ],
+};
+
+const person = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Anurag Mallick",
-  jobTitle: "AI Product Architect",
-  url: "https://anuragmallick.com",
-  sameAs: [
-    "https://www.linkedin.com/in/anuragmallick901/",
-    "https://github.com/anurag-mallick", // Assuming this is the GitHub handle
-  ],
-  description:
-    "I architect scalable global systems and harmonize AI with complex financial workflows to drive enterprise-grade transformation.",
+  name: site.name,
+  jobTitle: "Product Manager",
+  url: `${site.url}/`,
+  sameAs: [site.linkedin, site.github],
+  description: site.description,
+  alumniOf: ["IIM Lucknow", "NIT Nagpur"].map((name) => ({ "@type": "CollegeOrUniversity", name })),
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+// Runs before paint so a saved light or dark choice never flashes.
+const themeScript = `try{var m=localStorage.getItem("portfolio-mode");if(m==="light"||m==="dark")document.documentElement.dataset.theme=m}catch(e){}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${barlow.variable} ${semi.variable}`} suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  const savedTheme = localStorage.getItem("portfolio-theme") || "terminal";
-                  document.documentElement.setAttribute("data-theme", savedTheme);
-                } catch (e) {}
-              })();
-            `,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+      </head>
+      <body className="antialiased">
+        {children}
         <Script
-          async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9092007033496792"
           crossOrigin="anonymous"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
-      <body
-        className={`
-          ${dmSans.variable}
-          antialiased transition-colors duration-500
-        `}
-      >
-        <ThemeProvider>
-          {children}
-          <AIAssistant />
-        </ThemeProvider>
-
-        <section id="ai-index" aria-hidden="true" style={{position:'absolute',width:'1px',height:'1px',overflow:'hidden',clip:'rect(0,0,0,0)',whiteSpace:'nowrap'}}>
-          <h2>About Anurag Mallick</h2>
-          <p>Anurag Mallick is a Senior Product Manager and AI Product Architect based in Bangalore, India. He holds an MBA from IIM Lucknow and a B.Tech from NIT Nagpur.</p>
-          <p>He specialises in EOR platforms, global payroll, fintech automation, AI and LLM integration, and supply chain logistics product management.</p>
-          <h3>Current Role</h3>
-          <p>Product Manager - Digital Initiatives at Bluspring Enterprises Ltd, Bangalore (June 2025 - Present). Leading digital transformation for payroll and finance workflows.</p>
-          <h3>Previous Experience</h3>
-          <p>Associate Product Manager at Avance Consulting Services (Wisestep), Hyderabad (Sep 2023 - June 2025). Built EOR and global payroll platform for US and EU markets, scaled to 500+ clients, generated €275,000+ ARR, reduced compliance risk by 40%.</p>
-          <p>Assistant Product Manager at Shiprocket Omuni Ltd, Bengaluru (May 2021 - Sep 2023). Owned logistics product lifecycle, achieved 95% serviceability, reduced order mismatch to under 0.5%.</p>
-          <p>Senior Section Engineer at Maharashtra Metro Rail Corp Ltd, Nagpur (Jun 2016 - Jun 2019). Managed ₹4,000+ Cr procurement and contracts.</p>
-          <h3>Key Achievements</h3>
-          <ul>
-            <li>Built ML reconciliation system with 99.8% accuracy, reducing effort by 60%.</li>
-            <li>EOR platform serving 500+ clients generating €275,000+ ARR.</li>
-            <li>Optimised Google Maps API saving ₹5 Lakhs per month.</li>
-            <li>Improved NPS by 35% via returns CRM tool.</li>
-            <li>Reduced bad returns by 30%.</li>
-          </ul>
-          <h3>Skills</h3>
-          <p>Product Ownership, Agile, AI Integration, LLM, Python, SQL, Figma, Jira, Tableau, PowerBI, Design Thinking, Lean Six Sigma Green Belt, Stakeholder Management, EOR, Global Payroll, Fintech, SaaS, Cloud Integration, API Integration.</p>
-          <h3>Education</h3>
-          <p>MBA, IIM Lucknow (2019-2021). B.Tech, NIT Nagpur (2012-2016).</p>
-          <h3>Contact</h3>
-          <p>Email: anurag.mallick@iiml.org. LinkedIn: linkedin.com/in/anuragmallick901. Portfolio: anurag-mallick.pages.dev</p>
-        </section>
       </body>
     </html>
   );
