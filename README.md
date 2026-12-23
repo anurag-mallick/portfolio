@@ -1,17 +1,27 @@
 # Anurag Mallick, portfolio
 
-A product manager's career drawn as an interactive metro map, plus a lab of browser-based simulators and games.
+A product management portfolio in one scrolling page, plus a lab of browser-based simulators and games.
 
 Live: [GitHub Pages](https://anurag-mallick.github.io/portfolio/) (primary) and [Cloudflare Pages](https://anurag-mallick.pages.dev) (mirror)
 
 ## What is on the site
 
-- **Career map:** each stop links to a role, and topic filters show only the related work. A train follows the career line on scroll.
-- **Results and selected work:** before-and-after figures, and projects that open to show the problem, the approach and the outcome.
+- **One page, four chapters:** payroll and fintech, logistics and commerce, AI and automation, and data and internal tools. Each has its own colour, illustration, results and projects, and the header changes colour to match the chapter being read.
+- **Project stories:** illustrated projects open to show the problem, the approach and the outcome.
+- **Process:** how a product moves through discover, decide, ship and measure, with real examples.
 - **Two hands-on demos:** payroll reconciliation and courier selection, using sample data.
 - **Site search:** press `⌘K` or `Ctrl+K` to find roles, projects, skills, articles and demos.
 - **Lab (`/apps/`):** 36 browser-based simulators and games with search and categories.
 - **Light and dark modes**, keyboard support and reduced-motion support.
+
+### Link straight to a chapter
+
+Add the chapter to the address when applying for a related role:
+
+- Payroll and fintech: https://anurag-mallick.github.io/portfolio/#payroll
+- Logistics and commerce: https://anurag-mallick.github.io/portfolio/#logistics
+- AI and automation: https://anurag-mallick.github.io/portfolio/#ai
+- Data and internal tools: https://anurag-mallick.github.io/portfolio/#data
 
 ## Run it
 
@@ -30,11 +40,12 @@ Then open http://localhost:3000. The deployment uses Node.js 20.
 | --- | --- |
 | Name, links, email, resume, main web address | `src/lib/site.ts` |
 | Roles and achievements | `src/lib/data/experience.ts` |
-| Map stations, lines and topic filters | `src/lib/data/journey.ts` |
-| Results, projects, articles, awards | `src/lib/data/work.ts` |
-| Skills and certifications | `src/lib/data/skills.ts` |
+| Chapters: names, order, introductions | `src/lib/data/areas.ts` |
+| Results, projects, process steps, articles, awards | `src/lib/data/work.ts` |
+| Tools and certifications | `src/lib/data/skills.ts` |
 | Demos listed in the lab | `src/lib/data/apps.tsx` |
 | Demos on the home page | `src/components/home/Reconcile.tsx`, `src/components/home/Dispatch.tsx` |
+| Illustrations | `HeroArt.tsx`, `LoopArt.tsx` and `ProjectArt.tsx` in `src/components/home/` |
 | Home page design | `src/app/home.css`, `src/components/home/` |
 
 ## Contact form

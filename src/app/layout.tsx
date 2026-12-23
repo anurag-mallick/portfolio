@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
+import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const barlow = Barlow({ weight: ["400", "500", "600", "700"], subsets: ["latin", "latin-ext"], variable: "--font-barlow" });
-const semi = Barlow_Semi_Condensed({ weight: ["500", "700"], subsets: ["latin", "latin-ext"], variable: "--font-barlow-semi" });
+const text = Red_Hat_Text({ subsets: ["latin", "latin-ext"], variable: "--font-text" });
+const display = Red_Hat_Display({ subsets: ["latin", "latin-ext"], variable: "--font-display" });
 
-const image = { url: `${site.url}/og-image.png`, width: 1200, height: 630, alt: "Career of Anurag Mallick drawn as a metro map" };
+const image = { url: `${site.url}/og-image.png`, width: 1200, height: 630, alt: "Anurag Mallick, product manager for payroll, logistics and AI" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -41,7 +41,7 @@ const themeScript = `try{var m=localStorage.getItem("portfolio-mode");if(m==="li
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${barlow.variable} ${semi.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${text.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />

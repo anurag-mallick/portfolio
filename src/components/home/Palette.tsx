@@ -4,9 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { allApps } from "@/lib/data/apps";
-import { stops } from "@/lib/data/journey";
-import { coreCompetencies, technicalSkills } from "@/lib/data/skills";
-import { articles, projects } from "@/lib/data/work";
+import { areas, roles } from "@/lib/data/areas";
+import { technicalSkills } from "@/lib/data/skills";
+import { articles, loop, projects } from "@/lib/data/work";
 import { site } from "@/lib/site";
 import { flipTheme } from "./ThemeToggle";
 
@@ -36,9 +36,11 @@ const entries: Entry[] = [
     run: () => navigator.clipboard.writeText(profile).then(() => "Profile copied", () => "Copying was blocked by the browser"),
   },
   { label: "Switch light or dark", kind: "Action", find: "theme mode", run: flipTheme },
-  ...stops.map((s) => ({ label: `${s.item.role}, ${s.name}`, kind: "Career", href: `/#${s.id}`, find: `${s.item.description} ${s.item.achievements.join(" ")}` })),
-  ...projects.map((p) => ({ label: p.title, kind: "Work", href: `/#${p.id}`, find: `${p.area} ${p.text}` })),
-  ...[...coreCompetencies, ...technicalSkills].map((s) => ({ label: s.name, kind: "Skill", href: "/#skills", find: s.story })),
+  ...areas.map((a) => ({ label: a.label, kind: "Area", href: `/#${a.id}`, find: a.intro })),
+  ...roles.map((r) => ({ label: `${r.role.replace(" - ", ", ")}, ${r.company}`, kind: "Career", href: `/#${r.id}`, find: `${r.description} ${r.achievements.join(" ")}` })),
+  ...projects.map((p) => ({ label: p.title, kind: "Work", href: `/#${p.id}`, find: `${p.kind} ${p.text}` })),
+  ...loop.flatMap((l) => l.proof.map(([name, text]) => ({ label: name, kind: l.name, href: "/#process", find: text }))),
+  ...technicalSkills.map((t) => ({ label: t.name, kind: "Tool", href: "/#process" })),
   ...articles.map((a) => ({ label: a.title, kind: "Article", href: a.href })),
   ...allApps.map((a) => ({ label: a.title, kind: "Lab", href: a.link, find: a.description })),
 ];
@@ -53,7 +55,7 @@ export function Palette() {
 
   const results = useMemo(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!words.length) return entries.slice(0, 13);
+    if (!words.length) return entries.slice(0, 10);
     return entries
       .map((e) => {
         const label = e.label.toLowerCase();

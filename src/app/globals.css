@@ -17,7 +17,7 @@
     --card: rgba(30, 41, 59, 0.7);
     --glow-intensity: 0.6;
     --nav-blur: 20px;
-    --font-main: var(--font-barlow), sans-serif;
+    --font-main: var(--font-text), sans-serif;
     --container-max-width: 1200px;
     --section-spacing: 5rem;
     --card-radius: 16px;
@@ -76,14 +76,13 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-barlow), "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-text), "Helvetica Neue", Arial, sans-serif;
   overflow-x: clip;
 }
 
