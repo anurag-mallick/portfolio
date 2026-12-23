@@ -50,11 +50,8 @@ jobs:
           cache: ${{ steps.detect-package-manager.outputs.manager }}
       - name: Setup Pages
         uses: actions/configure-pages@v5
-        with:
-          # Automatically inject basePath in your Next.js config file, and a
-          # static image proxy prefix in your Next.js config bundle.
-          # Learn more at https://nextjs.org/docs/app/building-your-application/deploying/static-exports
-          static_site_generator: next
+        # No static_site_generator here: it writes its own Next.js config, which
+        # overrides next.config.ts. The base path is set in next.config.ts instead.
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
       - name: Build with Next.js
